@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier de l'Avent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100dvh;font-family:Georgia,serif;color:#fff;text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,215,0,.15),transparent 60%),
+    linear-gradient(#071a2e,#0b2a20 55%,#10203a);
+  background-attachment:fixed;overflow-x:hidden;
+}
+/* étoiles */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 80px 120px,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 150px 60px,#ffe9a8,transparent),
+    radial-gradient(1px 1px at 120px 170px,#fff,transparent);
+  background-size:200px 200px;
+  animation:scintille 4s ease-in-out infinite alternate;
+}
+@keyframes scintille{from{opacity:.3}to{opacity:.8}}
+
+/* titre */
+h1{
+  position:relative;z-index:2;
+  font-family:"Mountains of Christmas",Georgia,serif;
+  font-size:clamp(22px, 5.8vw, 64px);
+  line-height:1.15;
+  margin:14px 62px 0;
+  background:linear-gradient(90deg,#b8860b,#ffd700,#fff7b0,#ffd700,#b8860b);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(255,215,0,.5));
+  animation:brille 6s linear infinite;
+}
+@keyframes brille{to{background-position:200% center}}
+.sous-titre{position:relative;z-index:2;margin:6px 14px 0;font-style:italic;color:#cfe3d8;letter-spacing:.5px;font-size:clamp(13px,3.6vw,16px)}
+
+/* guirlande */
+.guirlande{
+  position:relative;z-index:2;display:flex;justify-content:center;
+  gap:clamp(8px,2.5vw,26px);margin:14px auto 0;padding:6px 10px 0;max-width:800px;
+}
+.guirlande::before{
+  content:"";position:absolute;left:0;right:0;top:4px;height:2px;
+  background:#0a0a0a;border-radius:2px;
+}
+.ampoule{
+  width:14px;height:22px;margin-top:2px;position:relative;
+  border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  background:var(--c);box-shadow:0 0 12px 3px var(--c);
+  animation:clignote 1.8s ease-in-out infinite;
+}
+.ampoule::before{
+  content:"";position:absolute;top:-5px;left:3px;width:8px;height:6px;
+  background:#444;border-radius:2px;
+}
+.ampoule:nth-child(even){margin-top:10px}
+@keyframes clignote{50%{opacity:.35;box-shadow:0 0 4px 1px var(--c)}}
+
+/* grille */
+#grille{
+  position:relative;z-index:2;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px;
+  max-width:800px;margin:20px auto 40px;padding:10px 14px;
+}
+.case{
+  --c1:#e84545;--c2:#9b1515;--txt:#fff;
+  position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 25%,var(--c1),var(--c2));
+  border:3px solid #ffd700;border-radius:14px;
+  box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 0 18px rgba(0,0,0,.25);
+  cursor:pointer;overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.case.vert{--c1:#34ad66;--c2:#0f5f30}
+.case.blanc{--c1:#ffffff;--c2:#aebfd4;--txt:#a01818}
+.case.or{--c1:#ffe066;--c2:#b8860b;--txt:#fff}
+.case.bleu{--c1:#4da3ff;--c2:#12408f}
+.case.violet{--c1:#b36bff;--c2:#561d99}
+.case:hover{transform:translateY(-4px) scale(1.06) rotate(-2deg);
+  box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 18px rgba(255,215,0,.6)}
+/* reflet qui passe au survol */
+.case i{
+  position:absolute;top:0;left:-80%;width:50%;height:100%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-20deg);
+}
+.case:hover i{left:130%;transition:left .7s}
+/* ruban doré en croix */
+.case::before,.case::after{content:"";position:absolute;z-index:0;
+  box-shadow:0 0 4px rgba(0,0,0,.35)}
+.case::before{left:0;right:0;top:50%;height:12px;margin-top:-6px;
+  background:linear-gradient(#a87a00,#ffd700,#fff3a0,#ffd700,#a87a00)}
+.case::after{top:0;bottom:0;left:50%;width:12px;margin-left:-6px;
+  background:linear-gradient(90deg,#a87a00,#ffd700,#fff3a0,#ffd700,#a87a00)}
+/* numéro */
+.case b{
+  position:relative;z-index:5;width:50px;height:50px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Mountains of Christmas",Georgia,serif;font-size:30px;color:var(--txt);
+  background:radial-gradient(circle at 35% 30%,rgba(0,0,0,.35),rgba(0,0,0,.6));
+  border:2px solid #ffd700;box-shadow:0 2px 6px rgba(0,0,0,.5);
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+.case.blanc b{background:radial-gradient(circle at 35% 30%,#fff,#e6edf5);color:#a01818;text-shadow:none}
+.case.or b{border-color:#fff3a0}
+.deco{position:absolute;top:4px;right:6px;font-size:17px;z-index:4;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+  
+/* message de Noël plein écran */
+#noel{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+  padding:20px;cursor:pointer;
+  background:radial-gradient(circle,rgba(160,24,24,.85),rgba(3,10,20,.96) 70%);
+  opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;
+}
+#noel.visible{opacity:1;visibility:visible}
+#noel::before{ /* rayons de lumière qui tournent */
+  content:"";position:absolute;width:200vmax;height:200vmax;left:50%;top:50%;
+  margin:-100vmax 0 0 -100vmax;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,215,0,.18) 0 10deg,transparent 10deg 20deg);
+  animation:rayons 20s linear infinite;
+}
+@keyframes rayons{to{transform:rotate(360deg)}}
+.noel-txt{position:relative;display:flex;flex-direction:column;gap:18px;
+  font-family:"Mountains of Christmas",Georgia,serif}
+#noel.visible .noel-txt{animation:entree 1s cubic-bezier(.2,1.5,.4,1)}
+@keyframes entree{from{transform:scale(0) rotate(-15deg);opacity:0}}
+.noel-l1{
+  font-size:clamp(44px,12vw,120px);line-height:1.05;
+  background:linear-gradient(90deg,#b8860b,#ffd700,#fff7b0,#ffd700,#b8860b);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,215,0,.9));
+  animation:brille 3s linear infinite,battement 1.4s ease-in-out infinite;
+}
+.noel-l2{font-size:clamp(24px,6vw,52px);color:#fff;text-shadow:0 0 14px #ffd700,0 3px 8px #000}
+@keyframes battement{50%{transform:scale(1.07)}}
+.feu{position:fixed;z-index:75;width:10px;height:16px;pointer-events:none;
+  animation:feu 2.2s ease-out forwards}
+@keyframes feu{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* aujourd'hui */
+.case.aujourdhui{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{
+  0%,100%{box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 0 0 rgba(255,215,0,.8)}
+  50%{box-shadow:0 6px 14px rgba(0,0,0,.5),0 0 0 12px rgba(255,215,0,0)}
+}
+/* papier = 2 moitiés qui se déchirent */
+.moitie{
+  position:absolute;top:0;bottom:0;width:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 30% 25%,var(--c1),var(--c2));
+  transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s;
+}
+.moitie.g{left:0;transform-origin:0 100%;
+  clip-path:polygon(0 0,100% 0,92% 10%,100% 20%,90% 30%,100% 42%,91% 55%,100% 66%,90% 78%,100% 90%,94% 100%,0 100%)}
+.moitie.d{right:0;transform-origin:100% 100%;
+  clip-path:polygon(0 0,100% 0,100% 100%,6% 100%,0 90%,10% 78%,0 66%,9% 55%,0 42%,10% 30%,0 20%,8% 10%)}
+.case::before,.case::after{z-index:2;transition:opacity .4s,transform .6s}
+
+/* déjà ouverte : papier déchiré, ruban parti, intérieur doré */
+.case.ouverte{
+  border-color:#fff3a0;
+  background:radial-gradient(circle at 50% 45%,#fff7b0,#d4a017 60%,#6b4a00);
+}
+.case.ouverte::before{opacity:0;transform:translateY(-30px) rotate(-8deg)}
+.case.ouverte::after{opacity:0;transform:translateY(-30px) rotate(8deg)}
+.case.ouverte .moitie.g{transform:translateX(-62%) rotate(-22deg);opacity:.9}
+.case.ouverte .moitie.d{transform:translateX(62%) rotate(22deg);opacity:.9}
+
+/* morceaux de papier */
+.papier{
+  position:fixed;z-index:60;width:9px;height:14px;pointer-events:none;
+  animation:vole .9s ease-out forwards;
+}
+@keyframes vole{
+  to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+}
+
+/* case bonus : sur sa propre ligne, centrée sous la case 24 */
+.case.bonus{
+  grid-column:1 / -1;          /* prend toute la ligne */
+  justify-self:center;         /* ...et se centre */
+  width:min(200px,60%);
+  animation:apparait .8s cubic-bezier(.2,1.4,.4,1),pulse 1.6s ease-in-out .8s infinite;
+}
+.case.bonus b{width:80px;height:80px;font-size:44px}
+.case.bonus .deco{font-size:28px}
+@keyframes apparait{from{transform:scale(0) rotate(-20deg);opacity:0}}
+
+/* futur */
+.case.futur{filter:grayscale(.7) brightness(.55);cursor:not-allowed}
+.case.futur:hover{transform:none;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.case.futur i{display:none}
+
+/* fenêtre image */
+#popup{
+  display:none;position:fixed;inset:0;z-index:30;
+  background:rgba(3,10,20,.88);backdrop-filter:blur(4px);
+  flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;
+}
+#popup.ouvert{display:flex;animation:fondu .3s}
+#popup .cadre{animation:zoom .4s cubic-bezier(.2,1.3,.4,1);max-width:94%;max-height:75vh;display:flex}
+#popup img,#popup video{max-width:100%;max-height:72vh;border:5px solid #ffd700;border-radius:12px;
+  box-shadow:0 0 40px rgba(255,215,0,.5)}
+#popup video{display:none}
+#popTitre{font-family:"Mountains of Christmas",Georgia,serif;font-size:clamp(26px,6vw,38px);color:#ffd700}
+#popup small{color:#cfe3d8}
+#fermer{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));
+  width:44px;height:44px;border-radius:50%;border:3px solid #ffd700;background:#a01818;color:#fff;font-size:20px;cursor:pointer}
+@keyframes fondu{from{opacity:0}}
+@keyframes zoom{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+
+/* message */
+#toast{
+  position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,120px);z-index:40;
+  background:#a01818;border:2px solid #ffd700;border-radius:30px;padding:10px 20px;max-width:90vw;
+  box-shadow:0 6px 16px rgba(0,0,0,.5);transition:transform .35s;
+}
+#toast.visible{transform:translate(-50%,0)}
+
+/* neige */
+.flocon{position:fixed;top:-30px;color:#fff;pointer-events:none;z-index:1;
+  animation:chute linear infinite}
+@keyframes chute{
+  0%{transform:translate(0,0) rotate(0)}
+  50%{transform:translate(calc(var(--d) * 1px),55vh) rotate(180deg)}
+  100%{transform:translate(0,110vh) rotate(360deg)}
+}
+
+/* musique */
+#musique{
+  position:fixed;
+  top:max(12px,env(safe-area-inset-top));
+  right:max(12px,env(safe-area-inset-right));
+  z-index:20;width:44px;height:44px;
+  border-radius:50%;border:3px solid #ffd700;background:radial-gradient(circle at 30% 25%,#e03a3a,#a01818);
+  color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5);transition:transform .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+#musique:hover{transform:scale(1.08)}
+
+#accueil{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(3,10,20,.96)}
+#accueil button{font-family:"Mountains of Christmas",Georgia,serif;font-size:clamp(22px,6vw,36px);
+  padding:16px 28px;border-radius:40px;border:3px solid #ffd700;color:#fff;cursor:pointer;
+  background:radial-gradient(circle at 30% 25%,#e03a3a,#a01818);
+  box-shadow:0 0 30px rgba(255,215,0,.5);animation:pulse 1.6s ease-in-out infinite}
+
+@media (max-width:600px){
+  body{background-attachment:scroll}
+  h1{margin:12px 58px 0;font-size:clamp(20px,5.5vw,34px)}
+  #grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px auto 32px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="accueil"><button id="entrer">🎄 Ouvrir mon calendrier</button></div>
+<button id="musique" title="Musique">🔇</button>
+<audio id="sonJour"></audio>
+<audio id="son" src="musique.mp3" loop></audio>
+
+<h1>🎄 Calendrier de l'Avent 2026 🎄</h1>
+<p class="sous-titre">Une surprise chaque jour jusqu'à Noël</p>
+<div class="guirlande" id="guirlande"></div>
+<div id="grille"></div>
+
+<div id="popup">
+  <button id="fermer" title="Fermer">✕</button>
+  <div id="popTitre"></div>
+<div class="cadre">
+  <img id="img" alt="Image du jour">
+  <video id="video" playsinline></video>
+</div>
+  <small>Touche l'écran pour fermer 🎅</small>
+</div>
+
+<div id="noel">
+  <div class="noel-txt">
+    <span class="noel-l1">🎄 Joyeux Noël ! 🎄</span>
+    <span class="noel-l2">Vous avez accès à une case bonus 🎁</span>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const son = document.getElementById("son");
+const bouton = document.getElementById("musique");
+son.volume = 0.4;
+bouton.onclick = () => {
+  if (son.paused) { son.play().catch(() => {}); bouton.textContent = "🔊"; }
+  else { son.pause(); bouton.textContent = "🔇"; }
+};
+
+function demarrerMusique() {
+  return son.play().then(() => { bouton.textContent = "🔊"; });
+}
+document.getElementById("entrer").onclick = () => {
+  document.getElementById("accueil").remove();
+  demarrerMusique().catch(() => {});
+};
+
+const sonJour = document.getElementById("sonJour");
+sonJour.volume = 0.7;
+sonJour.loop = true;
+let ambianceReprendre = false;
+
+function jouerMusiqueDuJour(n) {
+  if (!son.paused) {
+    son.pause();
+    ambianceReprendre = true;
+  }
+  sonJour.src = "musiques/" + n + ".mp3";
+  sonJour.play().catch(() => {});
+}
+function arreterMusiqueDuJour() {
+  sonJour.pause();
+  if (ambianceReprendre) {
+    son.play().catch(() => {});
+    ambianceReprendre = false;
+  }
+}
+
+const couleurs = ["#ff3b3b","#ffd93b","#3bff7a","#3ba7ff"];
+const g = document.getElementById("guirlande");
+for (let i = 0; i < 14; i++) {
+  const a = document.createElement("span");
+  a.className = "ampoule";
+  a.style.setProperty("--c", couleurs[i % 4]);
+  a.style.animationDelay = (i * 0.25) + "s";
+  g.appendChild(a);
+}
+
+const toast = document.getElementById("toast");
+let minuteur;
+function message(texte, duree = 2200) {
+  toast.textContent = texte;
+  toast.classList.add("visible");
+  clearTimeout(minuteur);
+  minuteur = setTimeout(() => toast.classList.remove("visible"), duree);
+}
+if (new URLSearchParams(location.search).has("reset")) localStorage.removeItem("avent-ouvertes");
+let ouvertes = [];
+try { ouvertes = JSON.parse(localStorage.getItem("avent-ouvertes")) || []; } catch (e) {}
+
+const test = new URLSearchParams(location.search).get("test");
+const now = new Date();
+const jour = test ? Number(test) : (now.getMonth() === 11 ? now.getDate() : 0);
+
+const popup = document.getElementById("popup");
+const decos = ["🎁","🔔","⭐","🍬","🎅","🦌","⛄","🎄"];
+const teintes = ["rouge", "vert", "blanc", "or", "bleu", "violet"];
+
+function confettis(c) {
+  const r = c.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const st = getComputedStyle(c);
+  const cols = [st.getPropertyValue("--c1"), st.getPropertyValue("--c2"), "#ffd700"];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement("span");
+    p.className = "papier";
+    p.style.left = cx + "px";
+    p.style.top = cy + "px";
+    p.style.background = cols[i % 3];
+    p.style.setProperty("--x", (Math.random() * 200 - 100) + "px");
+    p.style.setProperty("--y", (Math.random() * 160 - 90) + "px");
+    p.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+  }
+}
+function afficher(n) {
+  const img = document.getElementById("img");
+  const video = document.getElementById("video");
+  document.getElementById("popTitre").textContent = "Jour " + n;
+  popup.classList.add("ouvert");
+  jourAffiche = n;
+  if (n === 24) {
+    img.style.display = "none";
+    video.style.display = "block";
+    video.src = "videos/24.mp4";
+    video.currentTime = 0;
+    if (!son.paused) { son.pause(); ambianceReprendre = true; }
+    video.play().catch(() => {});
+  } else {
+    video.style.display = "none";
+    img.style.display = "block";
+    img.src = "images/" + n + ".jpg";
+    jouerMusiqueDuJour(n);
+  }
+}
+
+for (let n = 1; n <= 24; n++) {
+  const c = document.createElement("div");
+  let classes = "case " + teintes[Math.floor(Math.random() * teintes.length)];
+  if (n > jour) classes += " futur";
+  if (n === jour) classes += " aujourdhui";
+  if (ouvertes.includes(n) && n <= jour) classes += " ouverte";
+  c.className = classes;
+  const icone = n > jour ? "🔒" : (ouvertes.includes(n) ? "✨" : decos[n % decos.length]);
+  c.innerHTML = '<span class="moitie g"></span><span class="moitie d"></span><span class="deco">' + icone + '</span><i></i><b>' + n + '</b>';
+c.onclick = () => {
+  if (n > jour) { message("Patience, pas encore ! 😉"); return; }
+  if (!ouvertes.includes(n)) {
+    ouvertes.push(n);
+    try { localStorage.setItem("avent-ouvertes", JSON.stringify(ouvertes)); } catch (e) {}
+    c.classList.add("ouverte");
+    c.querySelector(".deco").textContent = "✨";
+    confettis(c);
+    setTimeout(() => afficher(n), 900); // on laisse voir le papier se déchirer
+  } else {
+    afficher(n);
+  }
+};
+  document.getElementById("grille").appendChild(c);
+}
+
+let jourAffiche = 0;
+
+function creerBonus(animer) {
+  if (document.getElementById("bonus")) return;
+  const c = document.createElement("div");
+  c.id = "bonus";
+  c.className = "case or bonus";
+  c.innerHTML = '<span class="deco">🎮</span><i></i><b>🎁</b>';
+  c.onclick = () => {
+    son.pause();
+    sonJour.pause();
+    location.href = "jeu.html"; // ta page de jeu
+  };
+  document.getElementById("grille").appendChild(c);
+  if (animer) c.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// si la case 24 a déjà été ouverte avant, la bonus est déjà là
+if (ouvertes.includes(24) && jour >= 24) creerBonus(false);
+
+const noel = document.getElementById("noel");
+let noelTimer;
+function celebrer() {
+  noel.classList.add("visible");
+  const cols = ["#ffd700","#ff3b3b","#3bff7a","#3ba7ff","#fff"];
+  for (let salve = 0; salve < 3; salve++) {
+    setTimeout(() => {
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement("span");
+        p.className = "feu";
+        p.style.left = "50%";
+        p.style.top = "50%";
+        p.style.background = cols[i % cols.length];
+        const a = Math.random() * Math.PI * 2, d = 150 + Math.random() * 350;
+        p.style.setProperty("--x", Math.cos(a) * d + "px");
+        p.style.setProperty("--y", Math.sin(a) * d + 120 + "px");
+        p.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 2300);
+      }
+    }, salve * 600);
+  }
+  clearTimeout(noelTimer);
+  noelTimer = setTimeout(fermerNoel, 5500);
+}
+function fermerNoel() {
+  clearTimeout(noelTimer);
+  if (!noel.classList.contains("visible")) return;
+  noel.classList.remove("visible");
+  setTimeout(() => creerBonus(true), 500);
+}
+noel.onclick = fermerNoel;
+
+popup.onclick = () => {
+  popup.classList.remove("ouvert");
+  const video = document.getElementById("video");
+  video.pause();
+  arreterMusiqueDuJour();
+
+  if (jourAffiche === 24 && !document.getElementById("bonus")) {
+    setTimeout(() => {
+	celebrer();
+    }, 400);
+  }
+  jourAffiche = 0;
+};
+
+const isMobile = window.matchMedia("(max-width: 600px)").matches;
+const nbPhotos = 12;
+const countVisages = isMobile ? 10 : 20;
+for (let i = 0; i < countVisages; i++) {
+  const f = document.createElement("img");
+  f.className = "flocon";
+  f.src = "images/visages/" + (1 + Math.floor(Math.random() * nbPhotos)) + ".png";
+  f.style.width = (isMobile ? 38 + Math.random() * 26 : 50 + Math.random() * 40) + "px";
+  f.style.height = "auto";
+  f.style.filter = "drop-shadow(0 2px 6px rgba(0,0,0,.5))";
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.setProperty("--d", (Math.random() * 120 - 60).toFixed(0));
+  f.style.animationDuration = (8 + Math.random() * 9) + "s";
+  f.style.animationDelay = (-Math.random() * 17) + "s";
+  document.body.appendChild(f);
+}
+
+const countNeige = isMobile ? 28 : 55;
+for (let i = 0; i < countNeige; i++) {
+  const f = document.createElement("div");
+  f.className = "flocon";
+  f.textContent = Math.random() > 0.3 ? "❄" : "•";
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.fontSize = (8 + Math.random() * 20) + "px";
+  f.style.opacity = 0.4 + Math.random() * 0.6;
+  f.style.filter = Math.random() > 0.6 ? "blur(1.5px)" : "none";
+  f.style.setProperty("--d", (Math.random() * 120 - 60).toFixed(0));
+  f.style.animationDuration = (7 + Math.random() * 9) + "s";
+  f.style.animationDelay = (-Math.random() * 16) + "s";
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
