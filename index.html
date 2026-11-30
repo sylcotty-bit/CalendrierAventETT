@@ -298,7 +298,7 @@ h1{
 
 <div id="toast"></div>
 
-<script>
+<script type="module">
 const son = document.getElementById("son");
 const bouton = document.getElementById("musique");
 son.volume = 0.4;
@@ -354,13 +354,21 @@ function message(texte, duree = 2200) {
   clearTimeout(minuteur);
   minuteur = setTimeout(() => toast.classList.remove("visible"), duree);
 }
-if (new URLSearchParams(location.search).has("reset")) localStorage.removeItem("avent-ouvertes");
+
 let ouvertes = [];
 try { ouvertes = JSON.parse(localStorage.getItem("avent-ouvertes")) || []; } catch (e) {}
 
-const test = new URLSearchParams(location.search).get("test");
-const now = new Date();
-const jour = test ? Number(test) : (now.getMonth() === 11 ? now.getDate() : 0);
+
+let now = new Date(); // secours si le serveur ne répond pas
+try {
+  const r = await fetch(location.href, { method: "HEAD", cache: "no-store" });
+  const d = new Date(r.headers.get("Date"));
+  if (!isNaN(d)) now = d;
+} catch (e) {}
+const annee = now.getFullYear();
+let jour = 0;                                   // avant décembre 2026 : tout verrouillé
+if (annee > 2026) jour = 31;                    // après 2026 : tout ouvert
+else if (annee === 2026 && now.getMonth() === 11) jour = now.getDate(); // décembre 2026
 
 const popup = document.getElementById("popup");
 const decos = ["🎁","🔔","⭐","🍬","🎅","🦌","⛄","🎄"];
